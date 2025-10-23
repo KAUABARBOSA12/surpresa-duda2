@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surpresa da Duda 💖</title>
+    <style>
+        body {
+            background-color: #ffe6f2;
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            text-align: center;
+        }
+        h1 {
+            color: #d63384;
+        }
+        button {
+            background-color: #ff4da6;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        button:hover {
+            background-color: #ff3385;
+        }
+        .mensagem {
+            display: none;
+            font-size: 20px;
+            color: #b30059;
+            margin-top: 20px;
+        }
+        @keyframes coracoes {
+            0% { transform: translateY(0); opacity: 1; }
+            100% { transform: translateY(-600px); opacity: 0; }
+        }
+        .cora {
+            position: absolute;
+            color: #ff4da6;
+            font-size: 24px;
+            animation: coracoes 4s linear infinite;
+        }
+    </style>
+</head>
+<body>
+    <h1>Oi, Duda 💕</h1>
+    <p>Você conseguiu chegar até aqui... então clique no botão abaixo 😍</p>
+    <button onclick="mostrarSurpresa()">Mostrar Surpresa</button>
+
+    <div class="mensagem" id="mensagem">
+        <p>Parabéns, meu amor! 💘</p>
+        <p>Você é a melhor namorada do mundo e eu te amo demais! 💞</p>
+        <p>Ass: Kauã 💖</p>
+    </div>
+
+    <script>
+        function mostrarSurpresa() {
+            document.getElementById('mensagem').style.display = 'block';
+            for (let i = 0; i < 40; i++) {
+                const cora = document.createElement('div');
+                cora.classList.add('cora');
+                cora.textContent = '❤️';
+                cora.style.left = Math.random() * window.innerWidth + 'px';
+                cora.style.top = '100vh';
+                cora.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                document.body.appendChild(cora);
+                setTimeout(() => cora.remove(), 4000);
+            }
+        }
+    </script>
+</body>
+</html>
